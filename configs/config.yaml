@@ -1,0 +1,29 @@
+data:
+  raw_path: "data/raw/car_evaluation.csv"
+  processed_path: "data/processed/processed_car_evaluation.csv"
+
+model:
+  save_path: "models/model.pkl"
+  encoder_save_path: "models/encoder.pkl"
+
+preprocessing:
+  target_column: "class"
+  ordinal_features:
+    - "buying"
+    - "maint"
+    - "doors"
+    - "persons"
+    - "lug_boot"
+    - "safety"
+
+ordinal_mappings:
+  buying: ["vhigh", "high", "med", "low"]
+  maint: ["vhigh", "high", "med", "low"]
+  doors: ["2", "3", "4", "5more"]
+  persons: ["2", "4", "more"]
+  lug_boot: ["small", "med", "big"]
+  safety: ["low", "med", "high"]
+
+model_params:
+  test_size: 0.2
+  random_state: 42
